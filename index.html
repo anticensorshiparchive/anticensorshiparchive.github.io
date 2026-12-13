@@ -1,1 +1,437 @@
+<!doctype html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anti-Censorship Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link id="bs-ltr" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link id="bs-rtl" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" disabled>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+<style>
+:root{--bg:#121212;--surface:#1e1e1e;--surface-hover:#2a2a2a;--border:#333;--text-primary:#e0e0e0;--text-secondary:#9e9e9e}
+*{font-family:'Noto Sans',system-ui,sans-serif}
+body{background:var(--bg);color:var(--text-primary)}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;vertical-align:middle}
+.navbar{background:var(--surface);border-bottom:1px solid var(--border)}
+.brand{color:var(--text-primary);text-decoration:none;font-weight:600;display:flex;align-items:center;gap:.5rem}
+.brand:hover{color:#fff}
+.brand img{height:28px;width:auto}
+.form-control,.input-group-text{background:var(--surface);border-color:var(--border);color:var(--text-primary)}
+.form-control::placeholder{color:var(--text-secondary)}
+.form-control:focus{background:var(--surface);color:#fff;border-color:#bdbdbd;box-shadow:0 0 0 .2rem rgba(189,189,189,.15)}
+.nav-pills .nav-link{color:var(--text-secondary);border:1px solid transparent}
+.nav-pills .nav-link:hover{color:var(--text-primary);border-color:var(--border)}
+.nav-pills .nav-link.active{background:var(--surface-hover);color:var(--text-primary);border-color:var(--border)}
+.list-group-item{background:var(--surface);border-color:var(--border);color:var(--text-primary);transition:background .15s}
+.list-group-item:hover{background:var(--surface-hover)}
+.tag{background:#2a2a2a;color:var(--text-secondary);border:1px solid var(--border);font-size:.7rem;font-weight:500}
+.arch{background:#332b00;color:#ffd54f;border-color:#4d4000;font-size:.65rem}
+.btn-link-sm{border:1px solid var(--border);color:var(--text-secondary);background:transparent;font-size:.75rem;padding:.2rem .5rem;border-radius:.4rem;text-decoration:none;display:inline-flex;align-items:center;gap:.25rem;line-height:1.2;white-space:nowrap}
+.btn-link-sm:hover{border-color:#bdbdbd;color:var(--text-primary);background:var(--surface-hover)}
+.btn-link-sm .material-symbols-outlined{font-size:14px}
+.plat-ico span{font-size:16px;color:var(--text-secondary)}
+.dropdown-menu{background:var(--surface);border-color:var(--border);max-height:65vh;overflow:auto}
+.dropdown-item{color:var(--text-secondary)}
+.dropdown-item:hover{background:var(--surface-hover);color:var(--text-primary)}
+.dropdown-item.active{background:var(--surface-hover);color:var(--text-primary)}
+.lang-btn{border-color:var(--border);background:var(--surface);color:var(--text-secondary)}
+.lang-btn:hover{border-color:#bdbdbd;color:var(--text-primary)}
+.text-muted-custom{color:var(--text-secondary)!important}
+footer{border-top:1px solid var(--border)!important}
+footer a{color:var(--text-secondary);text-decoration:none}
+footer a:hover{color:var(--text-primary)}
+.item-icon{color:var(--text-secondary);font-size:22px}
+h1{color:var(--text-primary);font-weight:600}
+.links-row{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem}
+.sort-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.sort-bar select{background:var(--surface);border-color:var(--border);color:var(--text-primary);font-size:.8rem}
+.sort-bar select:focus{border-color:#bdbdbd;box-shadow:0 0 0 .2rem rgba(189,189,189,.15)}
+.sort-bar label{color:var(--text-secondary);font-size:.8rem;white-space:nowrap}
+/* SVG icon for stores that lack Material Symbols glyphs */
+.store-icon{width:14px;height:14px;fill:currentColor;flex-shrink:0}
+</style>
+</head>
+<body>
 
+<nav class="navbar sticky-top py-2">
+  <div class="container d-flex align-items-center justify-content-between gap-2">
+    <a class="brand" href="https://github.com/anticensorshiparchive" target="_blank" rel="noopener">
+      <img src="https://raw.githubusercontent.com/anticensorshiparchive/anticensorshiparchive.github.io/refs/heads/main/logo-aca.png" alt="ACA" loading="lazy"><span>Anti-Censorship Archive</span>
+    </a>
+    <div class="d-flex align-items-center gap-2">
+      <div class="dropdown">
+        <button class="btn btn-sm lang-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="langBtn">
+          <span class="material-symbols-outlined" style="font-size:18px">translate</span><span id="langCur">Русский</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end" id="langMenu" aria-labelledby="langBtn"></ul>
+      </div>
+      <a class="btn btn-sm btn-link-sm d-none d-sm-inline-flex" href="https://github.com/anticensorshiparchive" target="_blank" rel="noopener">
+        <span class="material-symbols-outlined">code</span>GitHub
+      </a>
+    </div>
+  </div>
+</nav>
+
+<header class="container pt-4 pb-3">
+  <h1 class="h4 mb-2" data-i18n="tagline"></h1>
+  <p class="text-muted-custom small mb-3" data-i18n="lead"></p>
+  <div class="d-flex flex-column flex-sm-row gap-2 align-items-sm-start">
+    <div class="input-group" style="max-width:480px;flex:1 1 auto">
+      <span class="input-group-text"><span class="material-symbols-outlined" style="font-size:18px">search</span></span>
+      <input id="q" type="search" class="form-control form-control-sm" autocomplete="off">
+    </div>
+    <div class="sort-bar flex-shrink-0">
+      <label for="sortBy" data-i18n="lbl_sort"></label>
+      <select id="sortBy" class="form-select form-select-sm" style="width:auto">
+        <option value="priority" data-i18n-opt="sort_priority"></option>
+        <option value="alpha" data-i18n-opt="sort_alpha"></option>
+        <option value="func" data-i18n-opt="sort_func"></option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="container pb-4">
+  <ul class="nav nav-pills gap-1 mb-3 flex-nowrap overflow-auto" id="tabs" role="tablist" style="scrollbar-width:none"></ul>
+  <div class="tab-content" id="panes"></div>
+  <noscript><div class="text-center text-muted-custom py-5 small">JavaScript is required / Требуется JavaScript.</div></noscript>
+</main>
+
+<footer class="container pb-4 mt-2">
+  <div class="pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted-custom">
+    <span data-i18n="footer"></span>
+    <a href="https://github.com/anticensorshiparchive/anticensorshiparchive.github.io" target="_blank" rel="noopener" class="d-inline-flex align-items-center gap-1">
+      <span class="material-symbols-outlined" style="font-size:14px">code</span>anticensorshiparchive
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const PLATS=[
+ {c:"a",id:"android",icon:"android",label:"Android"},
+ {c:"i",id:"ios",icon:"phone_iphone",label:"iOS"},
+ {c:"w",id:"windows",icon:"window",label:"Windows"},
+ {c:"l",id:"linux",icon:"terminal",label:"Linux"},
+ {c:"m",id:"macos",icon:"laptop_mac",label:"macOS"},
+ {c:"o",id:"other",icon:"dns",label:null}
+];
+const FUNC_ORDER=["client_xray","client_singbox","client_clash","client_multi","dpi_bypass","warp","vpn_app","tor_browser","tor_proxy","i2p","p2p_browser","dns_fw","core","server_panel","server_vpn","router_plugin"];
+/* [name, repo, descKey, icon, platforms, tags, archived?, func, priority, links] */
+const TOOLS=[
+["NekoBoxF (starifly)","starifly/NekoBoxForAndroid","singbox_client","pets","a","sing-box Hysteria2 TUIC Naïve WireGuard",0,"client_singbox",0,{gp:"https://play.google.com/store/apps/details?id=moe.nb4a"}],
+["NekoBox PC","qr243vbi/nekobox","singbox_client","pets","wlm","sing-box Hysteria2 TUIC Naïve WireGuard",0,"client_singbox",0,{site:"https://github.com/qr243vbi/nekobox/releases"}],
+["v2RayTun","DigneZzZ/v2raytun","xray_client","rocket_launch","aiwlm","VLESS Reality VMess AWG",0,"client_xray",0,{gp:"https://play.google.com/store/apps/details?id=com.v2raytun.android",as:"https://apps.apple.com/app/v2raytun/id6476633792",ms:"https://apps.microsoft.com/detail/9pmgkqmxmnlm",site:"https://v2raytun.com"}],
+["Hiddify","hiddify/hiddify-app","singbox_client","public","aiwlm","sing-box VLESS Reality Hysteria2 TUIC",0,"client_singbox",1,{gp:"https://play.google.com/store/apps/details?id=app.hiddify.com",as:"https://apps.apple.com/app/hiddify-proxy-vpn/id6596777532",ms:"https://apps.microsoft.com/detail/9pdfnl3qv2s5",fp:"com.hiddify.app",site:"https://hiddify.com"}],
+["Karing","KaringX/karing","multi_client","lan","aiwlm","sing-box Xray Hysteria2 TUIC",0,"client_multi",1,{gp:"https://play.google.com/store/apps/details?id=com.karing.app",as:"https://apps.apple.com/app/karing/id6472431552",ms:"https://apps.microsoft.com/detail/9pp2d9dq9jfb",site:"https://karing.app"}],
+["FlClash","chen08209/FlClash","clash_client","flash_on","awlm","mihomo VLESS Hysteria2 TUIC",0,"client_clash",1,{gp:"https://play.google.com/store/apps/details?id=com.follow.clash",site:"https://github.com/chen08209/FlClash/releases"}],
+["Clash Verge Rev","clash-verge-rev/clash-verge-rev","clash_client","alt_route","wlm","mihomo VLESS Hysteria2 TUIC",0,"client_clash",1,{ms:"https://apps.microsoft.com/detail/9pwrfszrk7m3",fp:"io.github.clash-verge-rev.clash-verge-rev",site:"https://github.com/clash-verge-rev/clash-verge-rev/releases"}],
+["Throne","throneproj/Throne","multi_client","crown","awlm","sing-box Xray",0,"client_multi",1,{site:"https://throneproj.github.io"}],
+["husi","xchacha20-poly1305/husi","singbox_client","security","awlm","sing-box Hysteria2 TUIC Naïve",0,"client_singbox",1,{gp:"https://play.google.com/store/apps/details?id=fr.husi",fp:"fr.husi",fd:"fr.husi",site:"https://xchacha20-poly1305.github.io/husi/"}],
+["MahsaNG","GFW-knocker/MahsaNG","xray_client","content_cut","a","Xray VLESS Reality Fragment",0,"client_xray",1,{gp:"https://play.google.com/store/apps/details?id=com.MahsaNet.MahsaNG",site:"https://mahsang.org"}],
+["Amnezia VPN","amnezia-vpn/amnezia-client","vpn_server","shield","aiwlm","AmneziaWG OpenVPN Xray",0,"vpn_app",1,{gp:"https://play.google.com/store/apps/details?id=org.amnezia.vpn",as:"https://apps.apple.com/app/amnezia-vpn/id1600529900",ms:"https://apps.microsoft.com/detail/9nnnzmntznsj",fp:"org.amnezia.AmneziaVPN",site:"https://amnezia.org"}],
+["Oblivion","bepass-org/oblivion","warp","cloud","awl","WARP WireGuard Psiphon",0,"warp",1,{gp:"https://play.google.com/store/apps/details?id=org.bepass.oblivion",site:"https://github.com/bepass-org/oblivion/releases"}],
+["Tor Browser","TheTorProject/tor-browser","tor_browser","travel_explore","awlm","Tor obfs4 Snowflake",0,"tor_browser",1,{gp:"https://play.google.com/store/apps/details?id=org.torproject.torbrowser",as:"https://apps.apple.com/app/onion-browser/id1609465152",ms:"https://apps.microsoft.com/detail/9nrjwm7n9kqs",fp:"org.torproject.torbrowser",site:"https://www.torproject.org/download/"}],
+["Ceno Browser","ceno-app/ceno-android","p2p_browser","groups","a","P2P Ouinet",0,"p2p_browser",1,{gp:"https://play.google.com/store/apps/details?id=ie.equalit.ceno",fd:"ie.equalit.ceno",site:"https://ceno.app"}],
+["Rethink DNS","celzero/rethink-app","dns_firewall","policy","a","DNS WireGuard Tor",0,"dns_fw",1,{gp:"https://play.google.com/store/apps/details?id=com.celzero.bravedns",fd:"com.celzero.bravedns",site:"https://rethinkdns.com"}],
+["Happ (Android)","Happ-proxy/happ-android","xray_client","shield","a","VLESS Reality VMess SS Hysteria2",0,"client_xray",2,{gp:"https://play.google.com/store/apps/details?id=com.happ.proxy",site:"https://happ.su"}],
+["Happ (iOS)","Happ-proxy/happ-ios","xray_client","shield","i","VLESS Reality VMess SS Hysteria2",0,"client_xray",2,{as:"https://apps.apple.com/app/happ-proxy-utility/id6504287215"}],
+["Happ (Desktop)","Happ-proxy/happ-desktop","xray_client","shield","wlm","VLESS Reality VMess SS Hysteria2",0,"client_xray",2,{site:"https://happ.su"}],
+["INCY","INCY-DEV/incy-platforms","xray_client","hub","aiwlm","VLESS Reality VMess Hysteria2 WireGuard",0,"client_xray",2,{gp:"https://play.google.com/store/apps/details?id=cc.incy.app",as:"https://apps.apple.com/app/incy-proxy-utility/id6670214984",site:"https://incy.cc"}],
+["v2rayNG","2dust/v2rayNG","xray_client","bolt","a","VMess VLESS Trojan SS",0,"client_xray",2,{gp:"https://play.google.com/store/apps/details?id=com.v2ray.ang",fd:"com.v2ray.ang",site:"https://github.com/2dust/v2rayNG/releases"}],
+["v2rayN","2dust/v2rayN","multi_client","bolt","wlm","Xray sing-box mihomo",0,"client_multi",2,{ms:"https://apps.microsoft.com/detail/9n5ttxmvx4qd",site:"https://github.com/2dust/v2rayN/releases"}],
+["V2ray U","yanue/V2rayU","xray_client","laptop_mac","m","Xray VMess VLESS",0,"client_xray",2,{site:"https://github.com/yanue/V2rayU/releases"}],
+["goxray","goxray/desktop","xray_client","terminal","lm","Xray",0,"client_xray",2,{site:"https://github.com/goxray/desktop/releases"}],
+["V2Box Linux","hossinasaadi/V2Box-Linux","xray_client","terminal","l","Xray VLESS VMess",0,"client_xray",2,{site:"https://github.com/hossinasaadi/V2Box-Linux/releases"}],
+["NekoBox for Android","MatsuriDayo/NekoBoxForAndroid","singbox_client","pets","a","sing-box Hysteria2 TUIC",1,"client_singbox",2,{site:"https://matsuridayo.github.io"}],
+["Exclave","ExclaveNetwork/Exclave","singbox_client","vpn_key","a","sing-box Naïve Mieru ShadowTLS",0,"client_singbox",2,{gp:"https://play.google.com/store/apps/details?id=com.github.dyhkwong.sagernet",fd:"com.github.dyhkwong.sagernet",site:"https://github.com/ExclaveNetwork/Exclave/releases"}],
+["SagerNet","SagerNet/SagerNet","singbox_client","sailing","a","sing-box SS VMess Trojan",1,"client_singbox",2,{site:"https://sagernet.org"}],
+["Matsuri","MatsuriDayo/Matsuri","singbox_client","celebration","a","sing-box SS VMess Hysteria",1,"client_singbox",2,{site:"https://matsuridayo.github.io"}],
+["NekoRay","MatsuriDayo/nekoray","multi_client","pets","wl","sing-box Xray",1,"client_multi",2,{site:"https://matsuridayo.github.io"}],
+["Clash Meta for Android","MetaCubeX/ClashMetaForAndroid","clash_client","rule","a","mihomo VLESS Hysteria2 TUIC",0,"client_clash",2,{gp:"https://play.google.com/store/apps/details?id=com.github.metacubex.clash.meta",fd:"com.github.metacubex.clash.meta",site:"https://github.com/MetaCubeX/ClashMetaForAndroid/releases"}],
+["Clash Party","mihomo-party-org/clash-party","clash_client","celebration","wlm","mihomo VLESS Hysteria2 TUIC",0,"client_clash",2,{ms:"https://apps.microsoft.com/detail/9phhl8pdzr4t",fp:"org.mihomo.party",site:"https://clash.party"}],
+["ClashX.Meta","MetaCubeX/ClashX.Meta","clash_client","speed","m","mihomo Clash",0,"client_clash",2,{site:"https://github.com/MetaCubeX/ClashX.Meta/releases"}],
+["Qv2ray","Qv2ray/Qv2ray","multi_client","window","wlm","V2Ray Xray",1,"client_multi",2,{site:"https://github.com/Qv2ray/Qv2ray/releases"}],
+["GoodbyeDPI","ValdikSS/GoodbyeDPI","dpi","waving_hand","w","DPI",0,"dpi_bypass",2,{site:"https://github.com/ValdikSS/GoodbyeDPI/releases"}],
+["zapret (Windows)","bol-van/zapret-win-bundle","dpi","inventory_2","w","DPI winws",0,"dpi_bypass",2,{site:"https://github.com/bol-van/zapret-win-bundle/releases"}],
+["SpoofDPI","xvzc/SpoofDPI","dpi","masks","wlm","DPI",0,"dpi_bypass",2,{site:"https://github.com/xvzc/SpoofDPI/releases"}],
+["NoDPI","GVCoder09/NoDPI","dpi","do_not_disturb_on","wlm","DPI",0,"dpi_bypass",2,{site:"https://github.com/GVCoder09/NoDPI/releases"}],
+["ByeDPI","hufrea/byedpi","dpi","front_hand","wl","DPI",0,"dpi_bypass",2,{site:"https://github.com/hufrea/byedpi/releases"}],
+["ByeDPI Android","dovecoteescapee/ByeDPIAndroid","dpi","privacy_tip","a","DPI",0,"dpi_bypass",2,{gp:"https://play.google.com/store/apps/details?id=ru.dovecoteescapee.byedpiandroid",fd:"ru.dovecoteescapee.byedpiandroid",site:"https://github.com/dovecoteescapee/ByeDPIAndroid/releases"}],
+["zapret","bol-van/zapret","dpi","block","lo","DPI OpenWrt",0,"dpi_bypass",2,{site:"https://github.com/bol-van/zapret/releases"}],
+["Oblivion Desktop","bepass-org/oblivion-desktop","warp","cloud","wlm","WARP WireGuard Psiphon",1,"warp",2,{ms:"https://apps.microsoft.com/detail/9n0lx3w7f7sm",fp:"org.bepass.oblivion-desktop",site:"https://github.com/bepass-org/oblivion-desktop/releases"}],
+["warp-plus","bepass-org/warp-plus","warp","add_circle","wlo","WARP Psiphon",0,"warp",2,{site:"https://github.com/bepass-org/warp-plus/releases"}],
+["AmneziaWG","amnezia-vpn/amneziawg-android","awg","vpn_lock","a","AmneziaWG WireGuard",0,"vpn_app",2,{gp:"https://play.google.com/store/apps/details?id=org.amnezia.awg",site:"https://github.com/amnezia-vpn/amneziawg-android/releases"}],
+["WireGuard","WireGuard/wireguard-android","wg","vpn_key","a","WireGuard",0,"vpn_app",2,{gp:"https://play.google.com/store/apps/details?id=com.wireguard.android",fd:"com.wireguard.android",site:"https://www.wireguard.com"}],
+["WireGuard (Apple)","WireGuard/wireguard-apple","wg","vpn_key","im","WireGuard",0,"vpn_app",2,{as:"https://apps.apple.com/app/wireguard/id1441195209",site:"https://www.wireguard.com"}],
+["Outline","Jigsaw-Code/outline-apps","outline","radio_button_unchecked","aiwlm","Shadowsocks",0,"vpn_app",2,{gp:"https://play.google.com/store/apps/details?id=org.outline.android.client",as:"https://apps.apple.com/app/outline-vpn/id1356177741",ms:"https://apps.microsoft.com/detail/9n3p6zhx1wnl",site:"https://getoutline.org"}],
+["Lantern","getlantern/lantern","lantern","flashlight_on","aiwlm","P2P",0,"vpn_app",2,{gp:"https://play.google.com/store/apps/details?id=org.getlantern.lantern",as:"https://apps.apple.com/app/lantern/id1102643854",ms:"https://apps.microsoft.com/detail/9pgpnl3qv2s5",site:"https://lantern.io"}],
+["Psiphon","Psiphon-Inc/psiphon-android","psiphon","cyclone","a","Psiphon",0,"vpn_app",2,{gp:"https://play.google.com/store/apps/details?id=com.psiphon3.subscription",site:"https://psiphon.ca"}],
+["Psiphon (Windows)","Psiphon-Labs/psiphon-tunnel-core","psiphon","cyclone","w","Psiphon",0,"vpn_app",2,{ms:"https://apps.microsoft.com/detail/9njp3zzxfwfw",site:"https://psiphon.ca"}],
+["Onion Browser","OnionBrowser/OnionBrowser","tor_browser","layers","i","Tor",0,"tor_browser",2,{as:"https://apps.apple.com/app/onion-browser/id934230107",site:"https://onionbrowser.com"}],
+["Orbot","guardianproject/orbot-android","tor_apps","smart_toy","a","Tor obfs4 Snowflake",0,"tor_proxy",2,{gp:"https://play.google.com/store/apps/details?id=org.torproject.android",fd:"org.torproject.android",site:"https://orbot.app"}],
+["Orbot (iOS/macOS)","guardianproject/orbot-apple","tor_apps","smart_toy","im","Tor obfs4 Snowflake",0,"tor_proxy",2,{as:"https://apps.apple.com/app/orbot/id1609465152",site:"https://orbot.app"}],
+["InviZible Pro","Gedsh/InviZible","tor_apps","visibility_off","a","Tor DNSCrypt I2P",0,"tor_proxy",2,{gp:"https://play.google.com/store/apps/details?id=pan.alexander.tordnscrypt",fd:"pan.alexander.tordnscrypt.gp",site:"https://invizible.net"}],
+["i2pd","PurpleI2P/i2pd","i2p","share","awlmo","I2P C++",0,"i2p",2,{gp:"https://play.google.com/store/apps/details?id=net.i2p.android.router",fp:"net.i2pd.android",fd:"net.i2pd.android",site:"https://i2pd.xyz"}],
+["sing-box","SagerNet/sing-box","singbox_core","deployed_code","aiwlm","sing-box VLESS Hysteria2 AnyTLS",0,"core",2,{gp:"https://play.google.com/store/apps/details?id=io.nekohasekai.sfa",as:"https://apps.apple.com/app/sing-box-vt/id6673731168",fp:"io.nekohasekai.sfa",site:"https://sing-box.sagernet.org"}],
+["Xray-core","XTLS/Xray-core","core","radiology","o","VLESS Reality XTLS XHTTP",0,"core",2,{site:"https://xtls.github.io"}],
+["v2ray-core","v2fly/v2ray-core","core","hub","o","VMess VLESS",0,"core",2,{site:"https://www.v2fly.org"}],
+["mihomo","MetaCubeX/mihomo","core","account_tree","o","Clash VLESS Hysteria2 TUIC",0,"core",2,{site:"https://wiki.metacubex.one"}],
+["shadowsocks-rust","shadowsocks/shadowsocks-rust","core","flight","o","Shadowsocks",0,"core",2,{site:"https://github.com/shadowsocks/shadowsocks-rust/releases"}],
+["Hysteria","apernet/hysteria","core","speed","o","Hysteria2 QUIC",0,"core",2,{site:"https://hysteria.network"}],
+["TUIC","EAimTY/tuic","core","network_check","o","TUIC QUIC",0,"core",2,{site:"https://github.com/EAimTY/tuic/releases"}],
+["mieru","enfein/mieru","core","blur_on","o","Mieru",0,"core",2,{site:"https://github.com/enfein/mieru/releases"}],
+["NaïveProxy","klzgrad/naiveproxy","core","web","o","Naïve Chromium",0,"core",2,{site:"https://github.com/klzgrad/naiveproxy/releases"}],
+["Psiphon Tunnel Core","Psiphon-Labs/psiphon-tunnel-core","core","cyclone","o","Psiphon",0,"core",2,{site:"https://github.com/Psiphon-Labs/psiphon-tunnel-core/releases"}],
+["Tor","TheTorProject/tor","core","memory","o","Tor",0,"core",2,{site:"https://www.torproject.org"}],
+["OpenVPN","OpenVPN/openvpn","core","lock","o","OpenVPN",0,"core",2,{site:"https://openvpn.net/community-downloads/"}],
+["wireguard-tools","WireGuard/wireguard-tools","wg","build","lo","WireGuard",0,"core",2,{site:"https://www.wireguard.com"}],
+["amneziawg-tools","amnezia-vpn/amneziawg-tools","awg","build","lo","AmneziaWG",0,"core",2,{site:"https://github.com/amnezia-vpn/amneziawg-tools/releases"}],
+["3x-ui","MHSanaei/3x-ui","panel","dashboard","o","Xray Web-UI",0,"server_panel",2,{site:"https://github.com/MHSanaei/3x-ui/releases"}],
+["Marzban","Gozargah/Marzban","panel","admin_panel_settings","o","Xray Web-UI",0,"server_panel",2,{site:"https://github.com/Gozargah/Marzban"}],
+["Hiddify Manager","hiddify/hiddify-manager","panel","dns","o","sing-box Xray Web-UI",0,"server_panel",2,{site:"https://manager.hiddify.com"}],
+["v2rayA","v2rayA/v2rayA","panel","language","wlm","Xray Web-UI",0,"server_panel",2,{fp:"xyz.zephyr.v2raya",site:"https://v2raya.org"}],
+["wg-easy","wg-easy/wg-easy","server","settings","o","WireGuard Web-UI",0,"server_vpn",2,{site:"https://github.com/wg-easy/wg-easy"}],
+["Outline Server","Jigsaw-Code/outline-server","server","cloud_queue","o","Shadowsocks",0,"server_vpn",2,{site:"https://getoutline.org"}],
+["Streisand","StreisandEffect/streisand","server","fort","o","WireGuard OpenVPN Tor",1,"server_vpn",2,{site:"https://github.com/StreisandEffect/streisand"}],
+["Passwall","xiaorouji/openwrt-passwall","router","fence","o","OpenWrt Xray sing-box",0,"router_plugin",2,{site:"https://github.com/xiaorouji/openwrt-passwall"}],
+["Passwall2","xiaorouji/openwrt-passwall2","router","fence","o","OpenWrt Xray",0,"router_plugin",2,{site:"https://github.com/xiaorouji/openwrt-passwall2"}],
+["HomeProxy","immortalwrt/homeproxy","router","home","o","OpenWrt sing-box",0,"router_plugin",2,{site:"https://github.com/immortalwrt/homeproxy"}],
+["Nikki","nikkinikki-org/OpenWrt-nikki","router","router","o","OpenWrt mihomo",0,"router_plugin",2,{site:"https://github.com/nikkinikki-org/OpenWrt-nikki"}],
+["SSR Plus+","fw876/helloworld","router","public","o","OpenWrt SSR Xray",0,"router_plugin",2,{site:"https://github.com/fw876/helloworld"}]
+];
+
+const LANGS=[["en","English"],["ru","Русский"],["zh-CN","简体中文"],["zh-TW","繁體中文"],["zh-HK","繁體中文（香港）"],["ja","日本語"],["ko","한국어"],["de","Deutsch"],["fr","Français"],["es","Español"],["pt","Português"],["it","Italiano"],["nl","Nederlands"],["pl","Polski"],["uk","Українська"],["tr","Türkçe"],["az","Azərbaycanca"],["fa","فارسی"],["ar","العربية"],["he","עברית"],["ur","اردو"],["hi","हिन्दी"],["bn","বাংলা"],["ta","தமிழ்"],["te","తెలుగు"],["mr","मराठी"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["tl","Filipino"],["vi","Tiếng Việt"],["th","ไทย"],["sw","Kiswahili"]];
+const RTL=new Set(["fa","ar","he","ur"]);
+
+/* Inline SVG icons for stores (Material Symbols lacks store-specific glyphs) */
+const STORE_SVGS={
+ gp:'<svg class="store-icon" viewBox="0 0 24 24"><path d="M3.6 3.4c-.4.5-.6 1.2-.6 2v13.2c0 .8.2 1.5.6 2l.1.1L11 13v-.2L3.7 3.3l-.1.1zM19.8 10.2l-3.3-1.9-3.3 3.3 3.3 3.3 3.3-1.9c.9-.5.9-1.3 0-2.8zM12.2 12.4L4.5 20.1c.3.3.7.4 1.1.2l10.5-6-3.9-1.9zM12.2 11.6l3.9-1.9-10.5-6c-.4-.2-.8-.1-1.1.2l7.7 7.7z"/></svg>',
+ as:'<svg class="store-icon" viewBox="0 0 24 24"><path d="M18.7 19.5c-.6.9-1.3 1.8-2.3 1.8s-1.3-.6-2.5-.6-1.6.6-2.5.6-1.6-.9-2.3-1.8C7.8 17.5 7 14.8 8.3 12.8c.6-1 1.7-1.6 2.8-1.6 1 0 1.7.6 2.5.6s1.6-.7 2.7-.6c1.1 0 2 .5 2.6 1.4-2.3 1.4-1.9 4.8.4 5.9-.4 1.2-.9 2.2-1.6 3zM15.5 9.5c.5-.6.8-1.5.7-2.3-.7 0-1.6.5-2.1 1.1-.5.6-.9 1.5-.8 2.3.8.1 1.7-.4 2.2-1.1z"/></svg>',
+ ms:'<svg class="store-icon" viewBox="0 0 24 24"><path d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"/></svg>',
+ fp:'<svg class="store-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l-10-5v10l10 5 10-5V11l-10 5z"/></svg>',
+ fd:'<svg class="store-icon" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4zm-1 16l-4-4 1.4-1.4L11 14.2l6.6-6.6L19 9l-8 8z"/></svg>'
+};
+
+const LINK_DEFS=[
+ {key:"gp",svg:"gp",labelKey:"lbl_gp"},
+ {key:"as",svg:"as",labelKey:"lbl_as"},
+ {key:"ms",svg:"ms",labelKey:"lbl_ms"},
+ {key:"fp",svg:"fp",labelKey:"lbl_fp"},
+ {key:"fd",svg:"fd",labelKey:"lbl_fd"},
+ {key:"site",icon:"language",labelKey:"lbl_site"}
+];
+
+const I18N={
+en:{tagline:"All censorship-circumvention tools in one place",lead:"Open-source clients, cores and server tools for every platform. Each entry links to the project's official GitHub.",search:"Search tools…",other:"Other",archived:"archived",empty:"Nothing found",footer:"Community catalog. Links to official repositories only — no files are hosted here.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Website",lbl_gh:"GitHub",lbl_sort:"Sort:",sort_priority:"Recommended",sort_alpha:"A → Z",sort_func:"By category",
+xray_client:"Proxy client on the Xray core",singbox_client:"Proxy client on the sing-box core",clash_client:"Clash (mihomo) client",multi_client:"Universal client: Xray + sing-box",dpi:"DPI bypass without VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"Self-hosted anti-censorship VPN",awg:"AmneziaWG — obfuscated WireGuard",wg:"WireGuard client & tools",tor_apps:"Tor / anonymity proxy",tor_browser:"Tor Browser",p2p_browser:"P2P browser against shutdowns",dns_firewall:"DNS, firewall, WireGuard & Tor",psiphon:"Psiphon circumvention network",lantern:"Lantern P2P proxy",outline:"Outline (Shadowsocks) client",server:"Self-hosted circumvention server",core:"Proxy core / protocol",singbox_core:"sing-box core + official apps",panel:"Web management panel",router:"OpenWrt proxy plugin",i2p:"I2P anonymity network node"},
+ru:{tagline:"Все средства обхода блокировок — в одном месте",lead:"Открытые клиенты, ядра и серверные инструменты для всех платформ. Каждая запись ведёт на официальный GitHub проекта.",search:"Поиск инструмента…",other:"Прочее",archived:"архив",empty:"Ничего не найдено",footer:"Каталог сообщества. Только ссылки на официальные репозитории — файлы здесь не хранятся.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Сайт",lbl_gh:"GitHub",lbl_sort:"Сортировка:",sort_priority:"Рекомендуемые",sort_alpha:"А → Я",sort_func:"По категориям",
+xray_client:"Прокси-клиент на ядре Xray",singbox_client:"Прокси-клиент на ядре sing-box",clash_client:"Клиент Clash (mihomo)",multi_client:"Универсальный клиент: Xray + sing-box",dpi:"Обход DPI без VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"VPN против цензуры со своим сервером",awg:"AmneziaWG — обфусцированный WireGuard",wg:"Клиент и утилиты WireGuard",tor_apps:"Tor / анонимизирующий прокси",tor_browser:"Браузер Tor",p2p_browser:"P2P-браузер против шатдаунов",dns_firewall:"DNS, файрвол, WireGuard и Tor",psiphon:"Сеть обхода Psiphon",lantern:"P2P-прокси Lantern",outline:"Клиент Outline (Shadowsocks)",server:"Свой сервер обхода блокировок",core:"Прокси-ядро / протокол",singbox_core:"Ядро sing-box + официальные приложения",panel:"Веб-панель управления",router:"Прокси-плагин для OpenWrt",i2p:"Узел анонимной сети I2P"},
+"zh-CN":{tagline:"一站式翻墙工具大全",lead:"适用于所有平台的开源客户端、内核与服务器工具。每条均链接至项目的官方 GitHub。",search:"搜索工具…",other:"其他",archived:"已归档",empty:"未找到结果",footer:"社区维护的目录。仅链接官方仓库，不托管任何文件。",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"官网",lbl_gh:"GitHub",lbl_sort:"排序：",sort_priority:"推荐",sort_alpha:"A → Z",sort_func:"按类别",
+xray_client:"基于 Xray 内核的代理客户端",singbox_client:"基于 sing-box 内核的代理客户端",clash_client:"Clash（mihomo）客户端",multi_client:"通用客户端：Xray + sing-box",dpi:"无需 VPN 绕过 DPI",warp:"Cloudflare WARP + Psiphon",vpn_server:"自建服务器的抗审查 VPN",awg:"AmneziaWG——混淆版 WireGuard",wg:"WireGuard 客户端与工具",tor_apps:"Tor / 匿名代理",tor_browser:"Tor 浏览器",p2p_browser:"对抗断网的 P2P 浏览器",dns_firewall:"DNS、防火墙、WireGuard 与 Tor",psiphon:"Psiphon 翻墙网络",lantern:"Lantern P2P 代理",outline:"Outline（Shadowsocks）客户端",server:"自建翻墙服务器",core:"代理内核 / 协议",singbox_core:"sing-box 内核 + 官方应用",panel:"Web 管理面板",router:"OpenWrt 代理插件",i2p:"I2P 匿名网络节点"},
+"zh-TW":{tagline:"一站式翻牆工具大全",lead:"適用於所有平台的開源用戶端、核心與伺服器工具。每條均連結至專案的官方 GitHub。",search:"搜尋工具…",other:"其他",archived:"已封存",empty:"找不到結果",footer:"社群維護的目錄。僅連結官方儲存庫，不託管任何檔案。",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"官網",lbl_gh:"GitHub",lbl_sort:"排序：",sort_priority:"推薦",sort_alpha:"A → Z",sort_func:"按類別",
+xray_client:"基於 Xray 核心的代理用戶端",singbox_client:"基於 sing-box 核心的代理用戶端",clash_client:"Clash（mihomo）用戶端",multi_client:"通用用戶端：Xray + sing-box",dpi:"免 VPN 繞過 DPI",warp:"Cloudflare WARP + Psiphon",vpn_server:"自架伺服器的抗審查 VPN",awg:"AmneziaWG——混淆版 WireGuard",wg:"WireGuard 用戶端與工具",tor_apps:"Tor / 匿名代理",tor_browser:"Tor 瀏覽器",p2p_browser:"對抗斷網的 P2P 瀏覽器",dns_firewall:"DNS、防火牆、WireGuard 與 Tor",psiphon:"Psiphon 翻牆網路",lantern:"Lantern P2P 代理",outline:"Outline（Shadowsocks）用戶端",server:"自架翻牆伺服器",core:"代理核心 / 協定",singbox_core:"sing-box 核心 + 官方應用程式",panel:"Web 管理面板",router:"OpenWrt 代理外掛",i2p:"I2P 匿名網路節點"},
+"zh-HK":{tagline:"所有翻牆工具，一次過睇晒",lead:"適用於所有平台嘅開源客戶端、核心同伺服器工具。每條都連去項目嘅官方 GitHub。",search:"搵工具…",other:"其他",archived:"已封存",empty:"搵唔到嘢",footer:"由社群維護嘅目錄。淨係連結官方倉庫，唔寄存任何檔案。",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"官網",lbl_gh:"GitHub",lbl_sort:"排序：",sort_priority:"推薦",sort_alpha:"A → Z",sort_func:"按類別",
+xray_client:"基於 Xray 核心嘅代理客戶端",singbox_client:"基於 sing-box 核心嘅代理客戶端",clash_client:"Clash（mihomo）客戶端",multi_client:"通用客戶端：Xray + sing-box",dpi:"唔使 VPN 繞過 DPI",warp:"Cloudflare WARP + Psiphon",vpn_server:"自架伺服器嘅抗審查 VPN",awg:"AmneziaWG——混淆版 WireGuard",wg:"WireGuard 客戶端同工具",tor_apps:"Tor / 匿名代理",tor_browser:"Tor 瀏覽器",p2p_browser:"對抗斷網嘅 P2P 瀏覽器",dns_firewall:"DNS、防火牆、WireGuard 同 Tor",psiphon:"Psiphon 翻牆網絡",lantern:"Lantern P2P 代理",outline:"Outline（Shadowsocks）客戶端",server:"自架翻牆伺服器",core:"代理核心 / 協議",singbox_core:"sing-box 核心 + 官方 App",panel:"Web 管理面板",router:"OpenWrt 代理插件",i2p:"I2P 匿名網絡節點"},
+ja:{tagline:"検閲回避ツールをすべて一か所に",lead:"あらゆるプラットフォーム向けのオープンソースのクライアント、コア、サーバーツール。各エントリはプロジェクトの公式 GitHub にリンクします。",search:"ツールを検索…",other:"その他",archived:"アーカイブ済み",empty:"見つかりませんでした",footer:"コミュニティ運営のカタログ。公式リポジトリへのリンクのみで、ファイルはホストしていません。",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"公式サイト",lbl_gh:"GitHub",lbl_sort:"並べ替え：",sort_priority:"おすすめ",sort_alpha:"A → Z",sort_func:"カテゴリ別",
+xray_client:"Xray コアベースのプロキシクライアント",singbox_client:"sing-box コアベースのプロキシクライアント",clash_client:"Clash（mihomo）クライアント",multi_client:"万能クライアント：Xray + sing-box",dpi:"VPN 不要の DPI 回避",warp:"Cloudflare WARP + Psiphon",vpn_server:"自前サーバーの検閲対策 VPN",awg:"AmneziaWG — 難読化 WireGuard",wg:"WireGuard クライアントとツール",tor_apps:"Tor / 匿名プロキシ",tor_browser:"Tor ブラウザー",p2p_browser:"ネット遮断に強い P2P ブラウザー",dns_firewall:"DNS・ファイアウォール・WireGuard・Tor",psiphon:"Psiphon 回避ネットワーク",lantern:"Lantern P2P プロキシ",outline:"Outline（Shadowsocks）クライアント",server:"自前サーバーで検閲回避",core:"プロキシコア / プロトコル",singbox_core:"sing-box コア + 公式アプリ",panel:"Web 管理パネル",router:"OpenWrt 用プロキシプラグイン",i2p:"I2P 匿名ネットワークノード"},
+ko:{tagline:"검열 우회 도구를 한곳에 모두",lead:"모든 플랫폼을 위한 오픈소스 클라이언트, 코어, 서버 도구. 모든 항목은 프로젝트의 공식 GitHub로 연결됩니다.",search:"도구 검색…",other:"기타",archived:"보관됨",empty:"결과 없음",footer:"커뮤니티 카탈로그. 공식 저장소 링크만 제공하며 파일은 호스팅하지 않습니다.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"공식 사이트",lbl_gh:"GitHub",lbl_sort:"정렬:",sort_priority:"추천",sort_alpha:"A → Z",sort_func:"카테고리별",
+xray_client:"Xray 코어 기반 프록시 클라이언트",singbox_client:"sing-box 코어 기반 프록시 클라이언트",clash_client:"Clash(mihomo) 클라이언트",multi_client:"범용 클라이언트: Xray + sing-box",dpi:"VPN 없이 DPI 우회",warp:"Cloudflare WARP + Psiphon",vpn_server:"자체 서버 검열 대응 VPN",awg:"AmneziaWG — 난독화된 WireGuard",wg:"WireGuard 클라이언트 및 도구",tor_apps:"Tor / 익명 프록시",tor_browser:"Tor 브라우저",p2p_browser:"인터넷 차단에 대비하는 P2P 브라우저",dns_firewall:"DNS, 방화벽, WireGuard, Tor",psiphon:"Psiphon 우회 네트워크",lantern:"Lantern P2P 프록시",outline:"Outline(Shadowsocks) 클라이언트",server:"자체 우회 서버",core:"프록시 코어 / 프로토콜",singbox_core:"sing-box 코어 + 공식 앱",panel:"웹 관리 패널",router:"OpenWrt 프록시 플러그인",i2p:"I2P 익명 네트워크 노드"},
+de:{tagline:"Alle Tools zur Umgehung von Zensur an einem Ort",lead:"Open-Source-Clients, Cores und Server-Tools für alle Plattformen. Jeder Eintrag verlinkt das offizielle GitHub des Projekts.",search:"Tools suchen…",other:"Sonstige",archived:"archiviert",empty:"Nichts gefunden",footer:"Community-Katalog. Nur Links zu offiziellen Repositories – hier werden keine Dateien gehostet.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Website",lbl_gh:"GitHub",lbl_sort:"Sortierung:",sort_priority:"Empfohlen",sort_alpha:"A → Z",sort_func:"Nach Kategorie",
+xray_client:"Proxy-Client mit Xray-Core",singbox_client:"Proxy-Client mit sing-box-Core",clash_client:"Clash-Client (mihomo)",multi_client:"Universeller Client: Xray + sing-box",dpi:"DPI-Umgehung ohne VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"Selbst gehostetes Anti-Zensur-VPN",awg:"AmneziaWG – verschleiertes WireGuard",wg:"WireGuard-Client & Tools",tor_apps:"Tor / Anonymisierungsproxy",tor_browser:"Tor-Browser",p2p_browser:"P2P-Browser gegen Shutdowns",dns_firewall:"DNS, Firewall, WireGuard & Tor",psiphon:"Psiphon-Umgehungsnetzwerk",lantern:"Lantern-P2P-Proxy",outline:"Outline-Client (Shadowsocks)",server:"Selbst gehosteter Umgehungsserver",core:"Proxy-Core / Protokoll",singbox_core:"sing-box-Core + offizielle Apps",panel:"Web-Verwaltungspanel",router:"OpenWrt-Proxy-Plugin",i2p:"I2P-Anonymitätsnetzwerk-Knoten"},
+fr:{tagline:"Tous les outils de contournement de la censure au même endroit",lead:"Clients, cœurs et outils serveur open source pour toutes les plateformes. Chaque entrée renvoie au GitHub officiel du projet.",search:"Rechercher un outil…",other:"Autres",archived:"archivé",empty:"Aucun résultat",footer:"Catalogue communautaire. Liens vers les dépôts officiels uniquement — aucun fichier hébergé ici.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Site web",lbl_gh:"GitHub",lbl_sort:"Tri :",sort_priority:"Recommandé",sort_alpha:"A → Z",sort_func:"Par catégorie",
+xray_client:"Client proxy basé sur Xray",singbox_client:"Client proxy basé sur sing-box",clash_client:"Client Clash (mihomo)",multi_client:"Client universel : Xray + sing-box",dpi:"Contournement DPI sans VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"VPN anti-censure auto-hébergé",awg:"AmneziaWG — WireGuard obfusqué",wg:"Client et outils WireGuard",tor_apps:"Tor / proxy anonymisant",tor_browser:"Navigateur Tor",p2p_browser:"Navigateur P2P anti-coupures",dns_firewall:"DNS, pare-feu, WireGuard et Tor",psiphon:"Réseau de contournement Psiphon",lantern:"Proxy P2P Lantern",outline:"Client Outline (Shadowsocks)",server:"Serveur de contournement auto-hébergé",core:"Cœur proxy / protocole",singbox_core:"Cœur sing-box + applis officielles",panel:"Panneau web de gestion",router:"Plugin proxy pour OpenWrt",i2p:"Nœud du réseau anonyme I2P"},
+es:{tagline:"Todas las herramientas contra la censura en un solo lugar",lead:"Clientes, núcleos y herramientas de servidor de código abierto para todas las plataformas. Cada entrada enlaza al GitHub oficial del proyecto.",search:"Buscar herramientas…",other:"Otros",archived:"archivado",empty:"Sin resultados",footer:"Catálogo comunitario. Solo enlaces a repositorios oficiales; aquí no se alojan archivos.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Sitio web",lbl_gh:"GitHub",lbl_sort:"Ordenar:",sort_priority:"Recomendado",sort_alpha:"A → Z",sort_func:"Por categoría",
+xray_client:"Cliente proxy basado en Xray",singbox_client:"Cliente proxy basado en sing-box",clash_client:"Cliente Clash (mihomo)",multi_client:"Cliente universal: Xray + sing-box",dpi:"Evasión de DPI sin VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"VPN anticensura autoalojado",awg:"AmneziaWG: WireGuard ofuscado",wg:"Cliente y herramientas WireGuard",tor_apps:"Tor / proxy anonimizador",tor_browser:"Navegador Tor",p2p_browser:"Navegador P2P contra apagones",dns_firewall:"DNS, cortafuegos, WireGuard y Tor",psiphon:"Red de evasión Psiphon",lantern:"Proxy P2P Lantern",outline:"Cliente Outline (Shadowsocks)",server:"Servidor de evasión autoalojado",core:"Núcleo proxy / protocolo",singbox_core:"Núcleo sing-box + apps oficiales",panel:"Panel web de gestión",router:"Plugin proxy para OpenWrt",i2p:"Nodo de la red anónima I2P"},
+pt:{tagline:"Todas as ferramentas contra a censura num só lugar",lead:"Clientes, núcleos e ferramentas de servidor de código aberto para todas as plataformas. Cada entrada leva ao GitHub oficial do projeto.",search:"Pesquisar ferramentas…",other:"Outros",archived:"arquivado",empty:"Nada encontrado",footer:"Catálogo da comunidade. Apenas links para repositórios oficiais — nenhum arquivo é hospedado aqui.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Site",lbl_gh:"GitHub",lbl_sort:"Ordenar:",sort_priority:"Recomendado",sort_alpha:"A → Z",sort_func:"Por categoria",
+xray_client:"Cliente proxy baseado no Xray",singbox_client:"Cliente proxy baseado no sing-box",clash_client:"Cliente Clash (mihomo)",multi_client:"Cliente universal: Xray + sing-box",dpi:"Burlar DPI sem VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"VPN anticensura auto-hospedado",awg:"AmneziaWG — WireGuard ofuscado",wg:"Cliente e ferramentas WireGuard",tor_apps:"Tor / proxy anonimizador",tor_browser:"Navegador Tor",p2p_browser:"Navegador P2P contra apagões",dns_firewall:"DNS, firewall, WireGuard e Tor",psiphon:"Rede de evasão Psiphon",lantern:"Proxy P2P Lantern",outline:"Cliente Outline (Shadowsocks)",server:"Servidor de evasão auto-hospedado",core:"Núcleo proxy / protocolo",singbox_core:"Núcleo sing-box + apps oficiais",panel:"Painel web de gestão",router:"Plugin proxy para OpenWrt",i2p:"Nó da rede anônima I2P"},
+it:{tagline:"Tutti gli strumenti anti-censura in un unico posto",lead:"Client, core e strumenti server open source per tutte le piattaforme. Ogni voce rimanda al GitHub ufficiale del progetto.",search:"Cerca strumenti…",other:"Altro",archived:"archiviato",empty:"Nessun risultato",footer:"Catalogo della community. Solo link ai repository ufficiali: nessun file ospitato qui.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Sito web",lbl_gh:"GitHub",lbl_sort:"Ordina:",sort_priority:"Consigliato",sort_alpha:"A → Z",sort_func:"Per categoria",
+xray_client:"Client proxy basato su Xray",singbox_client:"Client proxy basato su sing-box",clash_client:"Client Clash (mihomo)",multi_client:"Client universale: Xray + sing-box",dpi:"Aggirare il DPI senza VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"VPN anti-censura self-hosted",awg:"AmneziaWG — WireGuard offuscato",wg:"Client e strumenti WireGuard",tor_apps:"Tor / proxy anonimizzante",tor_browser:"Tor Browser",p2p_browser:"Browser P2P contro i blocchi di Internet",dns_firewall:"DNS, firewall, WireGuard e Tor",psiphon:"Rete di aggiramento Psiphon",lantern:"Proxy P2P Lantern",outline:"Client Outline (Shadowsocks)",server:"Server di aggiramento self-hosted",core:"Core proxy / protocollo",singbox_core:"Core sing-box + app ufficiali",panel:"Pannello web di gestione",router:"Plugin proxy per OpenWrt",i2p:"Nodo della rete anonima I2P"},
+nl:{tagline:"Alle tools om censuur te omzeilen op één plek",lead:"Open-source clients, cores en servertools voor alle platformen. Elke entry linkt naar de officiële GitHub van het project.",search:"Tools zoeken…",other:"Overig",archived:"gearchiveerd",empty:"Niets gevonden",footer:"Community-catalogus. Alleen links naar officiële repository's — hier worden geen bestanden gehost.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Website",lbl_gh:"GitHub",lbl_sort:"Sorteren:",sort_priority:"Aanbevolen",sort_alpha:"A → Z",sort_func:"Op categorie",
+xray_client:"Proxyclient op de Xray-core",singbox_client:"Proxyclient op de sing-box-core",clash_client:"Clash-client (mihomo)",multi_client:"Universele client: Xray + sing-box",dpi:"DPI omzeilen zonder VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"Zelfgehoste anti-censuur-VPN",awg:"AmneziaWG — verdoezelde WireGuard",wg:"WireGuard-client & tools",tor_apps:"Tor / anonimiserende proxy",tor_browser:"Tor-browser",p2p_browser:"P2P-browser tegen internetblokkades",dns_firewall:"DNS, firewall, WireGuard & Tor",psiphon:"Psiphon-omzeilingsnetwerk",lantern:"Lantern P2P-proxy",outline:"Outline-client (Shadowsocks)",server:"Zelfgehoste omzeilingsserver",core:"Proxycore / protocol",singbox_core:"sing-box-core + officiële apps",panel:"Webbeheerpaneel",router:"OpenWrt-proxyplugin",i2p:"I2P-anonimiteitsnetwerkknooppunt"},
+pl:{tagline:"Wszystkie narzędzia omijania cenzury w jednym miejscu",lead:"Otwartoźródłowe klienty, rdzenie i narzędzia serwerowe na wszystkie platformy. Każdy wpis prowadzi do oficjalnego GitHuba projektu.",search:"Szukaj narzędzi…",other:"Inne",archived:"zarchiwizowane",empty:"Nic nie znaleziono",footer:"Katalog społeczności. Tylko linki do oficjalnych repozytoriów — nie hostujemy tu plików.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Strona",lbl_gh:"GitHub",lbl_sort:"Sortowanie:",sort_priority:"Polecane",sort_alpha:"A → Z",sort_func:"Według kategorii",
+xray_client:"Klient proxy na rdzeniu Xray",singbox_client:"Klient proxy na rdzeniu sing-box",clash_client:"Klient Clash (mihomo)",multi_client:"Uniwersalny klient: Xray + sing-box",dpi:"Omijanie DPI bez VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"Własny serwer VPN przeciw cenzurze",awg:"AmneziaWG — zaciemniony WireGuard",wg:"Klient i narzędzia WireGuard",tor_apps:"Tor / proxy anonimizujące",tor_browser:"Przeglądarka Tor",p2p_browser:"Przeglądarka P2P na wypadek odcięć internetu",dns_firewall:"DNS, zapora, WireGuard i Tor",psiphon:"Sieć omijania Psiphon",lantern:"Proxy P2P Lantern",outline:"Klient Outline (Shadowsocks)",server:"Własny serwer omijania blokad",core:"Rdzeń proxy / protokół",singbox_core:"Rdzeń sing-box + oficjalne aplikacje",panel:"Panel zarządzania WWW",router:"Wtyczka proxy dla OpenWrt",i2p:"Węzeł sieci anonimowej I2P"},
+uk:{tagline:"Усі засоби обходу цензури в одному місці",lead:"Відкриті клієнти, ядра та серверні інструменти для всіх платформ. Кожен запис веде на офіційний GitHub проєкту.",search:"Пошук інструмента…",other:"Інше",archived:"архів",empty:"Нічого не знайдено",footer:"Каталог спільноти. Лише посилання на офіційні репозиторії — файли тут не зберігаються.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Сайт",lbl_gh:"GitHub",lbl_sort:"Сортування:",sort_priority:"Рекомендовані",sort_alpha:"А → Я",sort_func:"За категоріями",
+xray_client:"Проксі-клієнт на ядрі Xray",singbox_client:"Проксі-клієнт на ядрі sing-box",clash_client:"Клієнт Clash (mihomo)",multi_client:"Універсальний клієнт: Xray + sing-box",dpi:"Обхід DPI без VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"VPN проти цензури з власним сервером",awg:"AmneziaWG — обфускований WireGuard",wg:"Клієнт та утиліти WireGuard",tor_apps:"Tor / анонімізуючий проксі",tor_browser:"Браузер Tor",p2p_browser:"P2P-браузер проти шатдаунів",dns_firewall:"DNS, фаєрвол, WireGuard і Tor",psiphon:"Мережа обходу Psiphon",lantern:"P2P-проксі Lantern",outline:"Клієнт Outline (Shadowsocks)",server:"Власний сервер обходу блокувань",core:"Проксі-ядро / протокол",singbox_core:"Ядро sing-box + офіційні застосунки",panel:"Вебпанель керування",router:"Проксі-плагін для OpenWrt",i2p:"Вузол анонімної мережі I2P"},
+tr:{tagline:"Tüm sansür aşma araçları tek yerde",lead:"Tüm platformlar için açık kaynak istemciler, çekirdekler ve sunucu araçları. Her giriş projenin resmi GitHub'ına bağlanır.",search:"Araç ara…",other:"Diğer",archived:"arşivlendi",empty:"Sonuç bulunamadı",footer:"Topluluk kataloğu. Yalnızca resmî depolara bağlantılar — burada dosya barındırılmaz.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Web sitesi",lbl_gh:"GitHub",lbl_sort:"Sıralama:",sort_priority:"Önerilen",sort_alpha:"A → Z",sort_func:"Kategoriye göre",
+xray_client:"Xray çekirdekli proxy istemcisi",singbox_client:"sing-box çekirdekli proxy istemcisi",clash_client:"Clash (mihomo) istemcisi",multi_client:"Evrensel istemci: Xray + sing-box",dpi:"VPN'siz DPI aşma",warp:"Cloudflare WARP + Psiphon",vpn_server:"Kendi sunucunla sansür karşıtı VPN",awg:"AmneziaWG — gizlenmiş WireGuard",wg:"WireGuard istemcisi ve araçları",tor_apps:"Tor / anonimleştirici proxy",tor_browser:"Tor Tarayıcı",p2p_browser:"İnternet kesintilerine karşı P2P tarayıcı",dns_firewall:"DNS, güvenlik duvarı, WireGuard ve Tor",psiphon:"Psiphon aşma ağı",lantern:"Lantern P2P proxy",outline:"Outline (Shadowsocks) istemcisi",server:"Kendi aşma sunucun",core:"Proxy çekirdeği / protokolü",singbox_core:"sing-box çekirdeği + resmî uygulamalar",panel:"Web yönetim paneli",router:"OpenWrt proxy eklentisi",i2p:"I2P anonimlik ağı düğümü"},
+az:{tagline:"Bütün senzura yan keçmə vasitələri bir yerdə",lead:"Bütün platformalar üçün açıq mənbəli klientlər, nüvələr və server alətləri. Hər giriş layihənin rəsmi GitHub səhifəsinə keçid verir.",search:"Alət axtar…",other:"Digər",archived:"arxivlənib",empty:"Heç nə tapılmadı",footer:"İcma kataloqu. Yalnız rəsmi repozitoriyalara keçidlər — burada fayl saxlanılmır.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Veb sayt",lbl_gh:"GitHub",lbl_sort:"Çeşidləmə:",sort_priority:"Tövsiyə olunan",sort_alpha:"A → Z",sort_func:"Kateqoriyaya görə",
+xray_client:"Xray nüvəsi əsaslı proksi klienti",singbox_client:"sing-box nüvəsi əsaslı proksi klienti",clash_client:"Clash (mihomo) klienti",multi_client:"Universal klient: Xray + sing-box",dpi:"VPN olmadan DPI yan keçmə",warp:"Cloudflare WARP + Psiphon",vpn_server:"Öz serverinlə senzuraəleyhinə VPN",awg:"AmneziaWG — maskalanmış WireGuard",wg:"WireGuard klienti və alətləri",tor_apps:"Tor / anonimləşdirici proksi",tor_browser:"Tor brauzeri",p2p_browser:"İnternet kəsilmələrinə qarşı P2P brauzer",dns_firewall:"DNS, fayrvol, WireGuard və Tor",psiphon:"Psiphon yan keçmə şəbəkəsi",lantern:"Lantern P2P proksisi",outline:"Outline (Shadowsocks) klienti",server:"Öz yan keçmə serverin",core:"Proksi nüvəsi / protokolu",singbox_core:"sing-box nüvəsi + rəsmi tətbiqlər",panel:"Veb idarəetmə paneli",router:"OpenWrt üçün proksi plagini",i2p:"I2P anonimlik şəbəkəsi qovşağı"},
+fa:{tagline:"همهٔ ابزارهای دور زدن فیلترینگ در یک‌جا",lead:"کلاینت‌ها، هسته‌ها و ابزارهای سرور متن‌باز برای همهٔ پلتفرم‌ها. هر ورودی به گیت‌هاب رسمی پروژه پیوند دارد.",search:"جستجوی ابزار…",other:"سایر",archived:"بایگانی‌شده",empty:"چیزی یافت نشد",footer:"فهرست جامعه‌محور. فقط پیوند به مخازن رسمی — هیچ فایلی اینجا میزبانی نمی‌شود.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"وب‌سایت",lbl_gh:"GitHub",lbl_sort:"مرتب‌سازی:",sort_priority:"پیشنهادی",sort_alpha:"A → Z",sort_func:"بر اساس دسته",
+xray_client:"کلاینت پروکسی مبتنی بر هستهٔ Xray",singbox_client:"کلاینت پروکسی مبتنی بر هستهٔ sing-box",clash_client:"کلاینت Clash (mihomo)",multi_client:"کلاینت همه‌کاره: Xray + sing-box",dpi:"دور زدن DPI بدون VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"VPN ضدسانسور با سرور شخصی",awg:"AmneziaWG — وایرگارد مبهم‌سازی‌شده",wg:"کلاینت و ابزارهای WireGuard",tor_apps:"Tor / پروکسی ناشناس‌ساز",tor_browser:"مرورگر Tor",p2p_browser:"مرورگر P2P برای مقابله با قطع اینترنت",dns_firewall:"DNS، فایروال، WireGuard و Tor",psiphon:"شبکهٔ دور زدن فیلترینگ Psiphon",lantern:"پروکسی P2P لنترن",outline:"کلاینت Outline (Shadowsocks)",server:"سرور شخصی دور زدن فیلترینگ",core:"هستهٔ پروکسی / پروتکل",singbox_core:"هستهٔ sing-box + برنامه‌های رسمی",panel:"پنل مدیریت وب",router:"افزونهٔ پروکسی برای OpenWrt",i2p:"گره شبکهٔ ناشناس I2P"},
+ar:{tagline:"كل أدوات تجاوز الرقابة في مكان واحد",lead:"عملاء وأنوية وأدوات خوادم مفتوحة المصدر لجميع المنصات. كل مدخل يرتبط بصفحة GitHub الرسمية للمشروع.",search:"ابحث عن أداة…",other:"أخرى",archived:"مؤرشف",empty:"لا توجد نتائج",footer:"فهرس مجتمعي. روابط إلى المستودعات الرسمية فقط — لا تُستضاف أي ملفات هنا.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"الموقع",lbl_gh:"GitHub",lbl_sort:"الترتيب:",sort_priority:"موصى به",sort_alpha:"A → Z",sort_func:"حسب الفئة",
+xray_client:"عميل بروكسي بنواة Xray",singbox_client:"عميل بروكسي بنواة sing-box",clash_client:"عميل Clash (mihomo)",multi_client:"عميل شامل: Xray + sing-box",dpi:"تجاوز DPI بدون VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"VPN ضد الرقابة بخادمك الخاص",awg:"AmneziaWG — وايرغارد مُموّه",wg:"عميل وأدوات WireGuard",tor_apps:"Tor / بروكسي إخفاء الهوية",tor_browser:"متصفح تور",p2p_browser:"متصفح P2P ضد قطع الإنترنت",dns_firewall:"DNS وجدار حماية وWireGuard وتور",psiphon:"شبكة Psiphon لتجاوز الحجب",lantern:"بروكسي Lantern بنظام P2P",outline:"عميل Outline (Shadowsocks)",server:"خادم تجاوز الحجب الخاص بك",core:"نواة بروكسي / بروتوكول",singbox_core:"نواة sing-box + التطبيقات الرسمية",panel:"لوحة إدارة ويب",router:"إضافة بروكسي لـ OpenWrt",i2p:"عقدة شبكة I2P المجهولة"},
+he:{tagline:"כל הכלים לעקיפת צנזורה במקום אחד",lead:"לקוחות, ליבות וכלי שרת בקוד פתוח לכל הפלטפורמות. כל ערך מקשר ל-GitHub הרשמי של הפרויקט.",search:"חיפוש כלים…",other:"אחר",archived:"בארכיון",empty:"לא נמצאו תוצאות",footer:"קטלוג קהילתי. קישורים למאגרים רשמיים בלבד — אין כאן אחסון קבצים.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"אתר",lbl_gh:"GitHub",lbl_sort:"מיון:",sort_priority:"מומלץ",sort_alpha:"A → Z",sort_func:"לפי קטגוריה",
+xray_client:"לקוח פרוקסי מבוסס Xray",singbox_client:"לקוח פרוקסי מבוסס sing-box",clash_client:"לקוח Clash (mihomo)",multi_client:"לקוח אוניברסלי: Xray + sing-box",dpi:"עקיפת DPI בלי VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"VPN נגד צנזורה בשרת עצמי",awg:"AmneziaWG — WireGuard מעורפל",wg:"לקוח וכלי WireGuard",tor_apps:"Tor / פרוקסי אנונימיות",tor_browser:"דפדפן Tor",p2p_browser:"דפדפן P2P נגד ניתוקי אינטרנט",dns_firewall:"DNS, חומת אש, WireGuard ו-Tor",psiphon:"רשת העקיפה Psiphon",lantern:"פרוקסי P2P Lantern",outline:"לקוח Outline (Shadowsocks)",server:"שרת עקיפה עצמי",core:"ליבת פרוקסי / פרוטוקול",singbox_core:"ליבת sing-box + אפליקציות רשמיות",panel:"פאנל ניהול web",router:"תוסף פרוקסי ל-OpenWrt",i2p:"צומת ברשת האנונימיות I2P"},
+ur:{tagline:"سنسرشپ سے بچنے کے تمام ٹولز ایک جگہ",lead:"تمام پلیٹ فارمز کے لیے اوپن سورس کلائنٹس، کورز اور سرور ٹولز۔ ہر اندراج پروجیکٹ کے آفیشل GitHub سے منسلک ہے۔",search:"ٹول تلاش کریں…",other:"دیگر",archived:"محفوظ شدہ",empty:"کچھ نہیں ملا",footer:"کمیونٹی کیٹلاگ۔ صرف آفیشل ریپوزٹریز کے لنکس — یہاں کوئی فائل ہوسٹ نہیں ہوتی۔",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"ویب سائٹ",lbl_gh:"GitHub",lbl_sort:"ترتیب:",sort_priority:"تجویز کردہ",sort_alpha:"A → Z",sort_func:"زمرے کے مطابق",
+xray_client:"Xray کور پر مبنی پراکسی کلائنٹ",singbox_client:"sing-box کور پر مبنی پراکسی کلائنٹ",clash_client:"Clash (mihomo) کلائنٹ",multi_client:"یونیورسل کلائنٹ: Xray + sing-box",dpi:"VPN کے بغیر DPI بائی پاس",warp:"Cloudflare WARP + Psiphon",vpn_server:"اپنے سرور والا اینٹی سنسرشپ VPN",awg:"AmneziaWG — مبہم کردہ WireGuard",wg:"WireGuard کلائنٹ اور ٹولز",tor_apps:"Tor / گمنامی پراکسی",tor_browser:"Tor براؤزر",p2p_browser:"انٹرنیٹ شٹ ڈاؤن کے خلاف P2P براؤزر",dns_firewall:"DNS، فائر وال، WireGuard اور Tor",psiphon:"Psiphon بائی پاس نیٹ ورک",lantern:"Lantern P2P پراکسی",outline:"Outline (Shadowsocks) کلائنٹ",server:"اپنا بائی پاس سرور",core:"پراکسی کور / پروٹوکول",singbox_core:"sing-box کور + آفیشل ایپس",panel:"ویب مینجمنٹ پینل",router:"OpenWrt پراکسی پلگ ان",i2p:"I2P گمنامی نیٹ ورک نوڈ"},
+hi:{tagline:"सेंसरशिप से बचने के सभी टूल एक ही जगह",lead:"सभी प्लेटफ़ॉर्म के लिए ओपन-सोर्स क्लाइंट, कोर और सर्वर टूल। हर एंट्री प्रोजेक्ट के आधिकारिक GitHub से जुड़ी है।",search:"टूल खोजें…",other:"अन्य",archived:"संग्रहीत",empty:"कुछ नहीं मिला",footer:"समुदाय द्वारा संचालित कैटलॉग। केवल आधिकारिक रिपॉजिटरी के लिंक — यहाँ कोई फ़ाइल होस्ट नहीं होती।",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"वेबसाइट",lbl_gh:"GitHub",lbl_sort:"क्रमबद्ध करें:",sort_priority:"अनुशंसित",sort_alpha:"A → Z",sort_func:"श्रेणी अनुसार",
+xray_client:"Xray कोर पर आधारित प्रॉक्सी क्लाइंट",singbox_client:"sing-box कोर पर आधारित प्रॉक्सी क्लाइंट",clash_client:"Clash (mihomo) क्लाइंट",multi_client:"यूनिवर्सल क्लाइंट: Xray + sing-box",dpi:"बिना VPN के DPI बायपास",warp:"Cloudflare WARP + Psiphon",vpn_server:"अपने सर्वर वाला एंटी-सेंसरशिप VPN",awg:"AmneziaWG — ऑब्फ़स्केटेड WireGuard",wg:"WireGuard क्लाइंट और टूल",tor_apps:"Tor / गुमनामी प्रॉक्सी",tor_browser:"Tor ब्राउज़र",p2p_browser:"इंटरनेट शटडाउन के खिलाफ P2P ब्राउज़र",dns_firewall:"DNS, फ़ायरवॉल, WireGuard और Tor",psiphon:"Psiphon बायपास नेटवर्क",lantern:"Lantern P2P प्रॉक्सी",outline:"Outline (Shadowsocks) क्लाइंट",server:"अपना बायपास सर्वर",core:"प्रॉक्सी कोर / प्रोटोकॉल",singbox_core:"sing-box कोर + आधिकारिक ऐप्स",panel:"वेब प्रबंधन पैनल",router:"OpenWrt प्रॉक्सी प्लगइन",i2p:"I2P गुमनामी नेटवर्क नोड"},
+bn:{tagline:"সেন্সরশিপ এড়ানোর সব টুল এক জায়গায়",lead:"সব প্ল্যাটফর্মের জন্য ওপেন-সোর্স ক্লায়েন্ট, কোর ও সার্ভার টুল। প্রতিটি এন্ট্রি প্রকল্পের অফিসিয়াল GitHub-এ যায়।",search:"টুল খুঁজুন…",other:"অন্যান্য",archived:"আর্কাইভড",empty:"কিছু পাওয়া যায়নি",footer:"কমিউনিটি ক্যাটালগ। শুধু অফিসিয়াল রিপোজিটরির লিংক — এখানে কোনো ফাইল হোস্ট করা হয় না।",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"ওয়েবসাইট",lbl_gh:"GitHub",lbl_sort:"সাজান:",sort_priority:"প্রস্তাবিত",sort_alpha:"A → Z",sort_func:"বিভাগ অনুযায়ী",
+xray_client:"Xray কোরভিত্তিক প্রক্সি ক্লায়েন্ট",singbox_client:"sing-box কোরভিত্তিক প্রক্সি ক্লায়েন্ট",clash_client:"Clash (mihomo) ক্লায়েন্ট",multi_client:"ইউনিভার্সাল ক্লায়েন্ট: Xray + sing-box",dpi:"VPN ছাড়া DPI বাইপাস",warp:"Cloudflare WARP + Psiphon",vpn_server:"নিজের সার্ভারে অ্যান্টি-সেন্সরশিপ VPN",awg:"AmneziaWG — অবফাসকেটেড WireGuard",wg:"WireGuard ক্লায়েন্ট ও টুল",tor_apps:"Tor / অ্যানোনিমাইজিং প্রক্সি",tor_browser:"Tor ব্রাউজার",p2p_browser:"ইন্টারনেট শাটডাউনের বিরুদ্ধে P2P ব্রাউজার",dns_firewall:"DNS, ফায়ারওয়াল, WireGuard ও Tor",psiphon:"Psiphon বাইপাস নেটওয়ার্ক",lantern:"Lantern P2P প্রক্সি",outline:"Outline (Shadowsocks) ক্লায়েন্ট",server:"নিজের বাইপাস সার্ভার",core:"প্রক্সি কোর / প্রোটোকল",singbox_core:"sing-box কোর + অফিসিয়াল অ্যাপ",panel:"ওয়েব ম্যানেজমেন্ট প্যানেল",router:"OpenWrt প্রক্সি প্লাগইন",i2p:"I2P অ্যানোনিমিটি নেটওয়ার্ক নোড"},
+ta:{tagline:"தணிக்கையைத் தவிர்க்கும் அனைத்து கருவிகளும் ஒரே இடத்தில்",lead:"அனைத்து தளங்களுக்கும் திறந்த மூல கிளையண்டுகள், கோர்கள், சர்வர் கருவிகள். ஒவ்வொரு பதிவும் திட்டத்தின் அதிகாரப்பூர்வ GitHub-க்கு இணைக்கிறது.",search:"கருவிகளைத் தேடு…",other:"மற்றவை",archived:"காப்பகப்படுத்தப்பட்டது",empty:"எதுவும் கிடைக்கவில்லை",footer:"சமூகப் பட்டியல். அதிகாரப்பூர்வ களஞ்சிய இணைப்புகள் மட்டும் — இங்கே கோப்புகள் வைக்கப்படுவதில்லை.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"இணையதளம்",lbl_gh:"GitHub",lbl_sort:"வரிசைப்படுத்து:",sort_priority:"பரிந்துரைக்கப்பட்டது",sort_alpha:"A → Z",sort_func:"வகை வாரியாக",
+xray_client:"Xray கோர் அடிப்படையிலான ப்ராக்ஸி கிளையண்ட்",singbox_client:"sing-box கோர் அடிப்படையிலான ப்ராக்ஸி கிளையண்ட்",clash_client:"Clash (mihomo) கிளையண்ட்",multi_client:"பல்துறை கிளையண்ட்: Xray + sing-box",dpi:"VPN இல்லாமல் DPI தவிர்ப்பு",warp:"Cloudflare WARP + Psiphon",vpn_server:"சொந்த சர்வருடன் தணிக்கை எதிர்ப்பு VPN",awg:"AmneziaWG — மறைக்கப்பட்ட WireGuard",wg:"WireGuard கிளையண்ட் & கருவிகள்",tor_apps:"Tor / அநாமதேய ப்ராக்ஸி",tor_browser:"Tor உலாவி",p2p_browser:"இணையத் துண்டிப்புக்கு எதிரான P2P உலாவி",dns_firewall:"DNS, ஃபயர்வால், WireGuard & Tor",psiphon:"Psiphon தவிர்ப்பு வலையமைப்பு",lantern:"Lantern P2P ப்ராக்ஸி",outline:"Outline (Shadowsocks) கிளையண்ட்",server:"சொந்த தவிர்ப்பு சர்வர்",core:"ப்ராக்ஸி கோர் / நெறிமுறை",singbox_core:"sing-box கோர் + அதிகாரப்பூர்வ செயலிகள்",panel:"வலை மேலாண்மைப் பலகம்",router:"OpenWrt ப்ராக்ஸி செருகுநிரல்",i2p:"I2P அநாமதேய வலையமைப்பு முனை"},
+te:{tagline:"సెన్సార్‌షిప్ దాటవేత సాధనాలన్నీ ఒకే చోట",lead:"అన్ని ప్లాట్‌ఫారమ్‌ల కోసం ఓపెన్ సోర్స్ క్లయింట్లు, కోర్‌లు, సర్వర్ సాధనాలు. ప్రతి ఎంట్రీ ప్రాజెక్ట్ అధికారిక GitHubకు లింక్ చేస్తుంది.",search:"సాధనాలను వెతకండి…",other:"ఇతరాలు",archived:"ఆర్కైవ్ చేయబడింది",empty:"ఏమీ దొరకలేదు",footer:"కమ్యూనిటీ కేటలాగ్. అధికారిక రిపాజిటరీల లింకులు మాత్రమే — ఇక్కడ ఫైళ్లు హోస్ట్ చేయబడవు.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"వెబ్‌సైట్",lbl_gh:"GitHub",lbl_sort:"క్రమబద్ధీకరించు:",sort_priority:"సిఫార్సు చేయబడినవి",sort_alpha:"A → Z",sort_func:"వర్గం ప్రకారం",
+xray_client:"Xray కోర్ ఆధారిత ప్రాక్సీ క్లయింట్",singbox_client:"sing-box కోర్ ఆధారిత ప్రాక్సీ క్లయింట్",clash_client:"Clash (mihomo) క్లయింట్",multi_client:"యూనివర్సల్ క్లయింట్: Xray + sing-box",dpi:"VPN లేకుండా DPI బైపాస్",warp:"Cloudflare WARP + Psiphon",vpn_server:"సొంత సర్వర్‌తో యాంటీ-సెన్సార్‌షిప్ VPN",awg:"AmneziaWG — అస్పష్ట WireGuard",wg:"WireGuard క్లయింట్ & సాధనాలు",tor_apps:"Tor / అనామక ప్రాక్సీ",tor_browser:"Tor బ్రౌజర్",p2p_browser:"ఇంటర్నెట్ షట్‌డౌన్‌లకు వ్యతిరేక P2P బ్రౌజర్",dns_firewall:"DNS, ఫైర్‌వాల్, WireGuard & Tor",psiphon:"Psiphon బైపాస్ నెట్‌వర్క్",lantern:"Lantern P2P ప్రాక్సీ",outline:"Outline (Shadowsocks) క్లయింట్",server:"సొంత బైపాస్ సర్వర్",core:"ప్రాక్సీ కోర్ / ప్రోటోకాల్",singbox_core:"sing-box కోర్ + అధికారిక యాప్‌లు",panel:"వెబ్ నిర్వహణ ప్యానెల్",router:"OpenWrt ప్రాక్సీ ప్లగిన్",i2p:"I2P అనామక నెట్‌వర్క్ నోడ్"},
+mr:{tagline:"सेन्सॉरशिप टाळण्याची सर्व साधने एकाच ठिकाणी",lead:"सर्व प्लॅटफॉर्मसाठी ओपन-सोर्स क्लायंट, कोर आणि सर्व्हर साधने. प्रत्येक नोंद प्रकल्पाच्या अधिकृत GitHubशी जोडलेली आहे.",search:"साधने शोधा…",other:"इतर",archived:"संग्रहित",empty:"काहीही सापडले नाही",footer:"समुदाय सूची. फक्त अधिकृत रिपॉझिटरींच्या लिंक्स — येथे कोणतीही फाइल होस्ट केली जात नाही.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"वेबसाइट",lbl_gh:"GitHub",lbl_sort:"क्रमवारी:",sort_priority:"शिफारस केलेले",sort_alpha:"A → Z",sort_func:"श्रेणीनुसार",
+xray_client:"Xray कोरवर आधारित प्रॉक्सी क्लायंट",singbox_client:"sing-box कोरवर आधारित प्रॉक्सी क्लायंट",clash_client:"Clash (mihomo) क्लायंट",multi_client:"युनिव्हर्सल क्लायंट: Xray + sing-box",dpi:"VPN शिवाय DPI बायपास",warp:"Cloudflare WARP + Psiphon",vpn_server:"स्वतःच्या सर्व्हरसह अँटी-सेन्सॉरशिप VPN",awg:"AmneziaWG — अस्पष्ट केलेले WireGuard",wg:"WireGuard क्लायंट आणि साधने",tor_apps:"Tor / अनामिकता प्रॉक्सी",tor_browser:"Tor ब्राउझर",p2p_browser:"इंटरनेट शटडाउनविरोधी P2P ब्राउझर",dns_firewall:"DNS, फायरवॉल, WireGuard आणि Tor",psiphon:"Psiphon बायपास नेटवर्क",lantern:"Lantern P2P प्रॉक्सी",outline:"Outline (Shadowsocks) क्लायंट",server:"स्वतःचा बायपास सर्व्हर",core:"प्रॉक्सी कोर / प्रोटोकॉल",singbox_core:"sing-box कोर + अधिकृत अ‍ॅप्स",panel:"वेब व्यवस्थापन पॅनेल",router:"OpenWrt प्रॉक्सी प्लगइन",i2p:"I2P अनामिकता नेटवर्क नोड"},
+id:{tagline:"Semua alat pembobol sensor di satu tempat",lead:"Klien, core, dan alat server sumber terbuka untuk semua platform. Setiap entri tertaut ke GitHub resmi proyek.",search:"Cari alat…",other:"Lainnya",archived:"diarsipkan",empty:"Tidak ada hasil",footer:"Katalog komunitas. Hanya tautan ke repositori resmi — tidak ada file yang di-host di sini.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Situs web",lbl_gh:"GitHub",lbl_sort:"Urutkan:",sort_priority:"Direkomendasikan",sort_alpha:"A → Z",sort_func:"Berdasarkan kategori",
+xray_client:"Klien proxy berbasis core Xray",singbox_client:"Klien proxy berbasis core sing-box",clash_client:"Klien Clash (mihomo)",multi_client:"Klien universal: Xray + sing-box",dpi:"Bypass DPI tanpa VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"VPN anti-sensor dengan server sendiri",awg:"AmneziaWG — WireGuard yang diobfuscate",wg:"Klien & alat WireGuard",tor_apps:"Tor / proxy anonimisasi",tor_browser:"Peramban Tor",p2p_browser:"Peramban P2P anti-pemadaman internet",dns_firewall:"DNS, firewall, WireGuard & Tor",psiphon:"Jaringan pembobol Psiphon",lantern:"Proksi P2P Lantern",outline:"Klien Outline (Shadowsocks)",server:"Server pembobol mandiri",core:"Core / protokol proxy",singbox_core:"Core sing-box + aplikasi resmi",panel:"Panel manajemen web",router:"Plugin proxy OpenWrt",i2p:"Node jaringan anonimitas I2P"},
+ms:{tagline:"Semua alat pintasan penapisan di satu tempat",lead:"Klien, teras dan alat pelayan sumber terbuka untuk semua platform. Setiap entri berpaut ke GitHub rasmi projek.",search:"Cari alat…",other:"Lain-lain",archived:"diarkibkan",empty:"Tiada hasil",footer:"Katalog komuniti. Hanya pautan ke repositori rasmi — tiada fail dihoskan di sini.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Laman web",lbl_gh:"GitHub",lbl_sort:"Isih:",sort_priority:"Disyorkan",sort_alpha:"A → Z",sort_func:"Mengikut kategori",
+xray_client:"Klien proksi berasaskan teras Xray",singbox_client:"Klien proksi berasaskan teras sing-box",clash_client:"Klien Clash (mihomo)",multi_client:"Klien sejagat: Xray + sing-box",dpi:"Pintasan DPI tanpa VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"VPN anti-penapisan dengan pelayan sendiri",awg:"AmneziaWG — WireGuard dikaburkan",wg:"Klien & alat WireGuard",tor_apps:"Tor / proksi penganoniman",tor_browser:"Pelayar Tor",p2p_browser:"Pelayar P2P menentang gangguan internet",dns_firewall:"DNS, tembok api, WireGuard & Tor",psiphon:"Rangkaian pintasan Psiphon",lantern:"Proksi P2P Lantern",outline:"Klien Outline (Shadowsocks)",server:"Pelayan pintasan sendiri",core:"Teras / protokol proksi",singbox_core:"Teras sing-box + aplikasi rasmi",panel:"Panel pengurusan web",router:"Pemalam proksi OpenWrt",i2p:"Node rangkaian anonimiti I2P"},
+tl:{tagline:"Lahat ng tool sa pag-iwas sa censorship, nasa isang lugar",lead:"Mga open-source na client, core at server tool para sa lahat ng platform. Bawat entry ay may link sa opisyal na GitHub ng proyekto.",search:"Maghanap ng tool…",other:"Iba pa",archived:"naka-archive",empty:"Walang nahanap",footer:"Catalog ng komunidad. Mga link lang sa opisyal na repository — walang file na naka-host dito.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Website",lbl_gh:"GitHub",lbl_sort:"Ayusin:",sort_priority:"Inirerekomenda",sort_alpha:"A → Z",sort_func:"Ayon sa kategorya",
+xray_client:"Proxy client na gamit ang Xray core",singbox_client:"Proxy client na gamit ang sing-box core",clash_client:"Clash (mihomo) client",multi_client:"Universal na client: Xray + sing-box",dpi:"DPI bypass nang walang VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"Self-hosted na anti-censorship VPN",awg:"AmneziaWG — obfuscated na WireGuard",wg:"WireGuard client at mga tool",tor_apps:"Tor / anonymizing proxy",tor_browser:"Tor Browser",p2p_browser:"P2P browser laban sa internet shutdown",dns_firewall:"DNS, firewall, WireGuard at Tor",psiphon:"Psiphon circumvention network",lantern:"Lantern P2P proxy",outline:"Outline (Shadowsocks) client",server:"Sariling circumvention server",core:"Proxy core / protocol",singbox_core:"sing-box core + opisyal na app",panel:"Web management panel",router:"OpenWrt proxy plugin",i2p:"I2P anonymity network node"},
+vi:{tagline:"Tất cả công cụ vượt kiểm duyệt trong một trang",lead:"Ứng dụng, lõi và công cụ máy chủ mã nguồn mở cho mọi nền tảng. Mỗi mục đều dẫn tới GitHub chính thức của dự án.",search:"Tìm công cụ…",other:"Khác",archived:"đã lưu trữ",empty:"Không tìm thấy gì",footer:"Danh mục do cộng đồng duy trì. Chỉ liên kết tới kho chính thức — không lưu trữ tệp tại đây.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Trang web",lbl_gh:"GitHub",lbl_sort:"Sắp xếp:",sort_priority:"Đề xuất",sort_alpha:"A → Z",sort_func:"Theo danh mục",
+xray_client:"Ứng dụng proxy dùng lõi Xray",singbox_client:"Ứng dụng proxy dùng lõi sing-box",clash_client:"Ứng dụng Clash (mihomo)",multi_client:"Ứng dụng đa năng: Xray + sing-box",dpi:"Vượt DPI không cần VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"VPN chống kiểm duyệt với máy chủ riêng",awg:"AmneziaWG — WireGuard làm mờ",wg:"Ứng dụng & công cụ WireGuard",tor_apps:"Tor / proxy ẩn danh",tor_browser:"Trình duyệt Tor",p2p_browser:"Trình duyệt P2P chống ngắt mạng",dns_firewall:"DNS, tường lửa, WireGuard & Tor",psiphon:"Mạng vượt kiểm duyệt Psiphon",lantern:"Proxy P2P Lantern",outline:"Ứng dụng Outline (Shadowsocks)",server:"Máy chủ vượt kiểm duyệt tự dựng",core:"Lõi proxy / giao thức",singbox_core:"Lõi sing-box + ứng dụng chính thức",panel:"Bảng điều khiển web",router:"Plugin proxy cho OpenWrt",i2p:"Node mạng ẩn danh I2P"},
+th:{tagline:"รวมเครื่องมือหลบเลี่ยงการเซ็นเซอร์ไว้ในที่เดียว",lead:"ไคลเอนต์ คอร์ และเครื่องมือเซิร์ฟเวอร์โอเพนซอร์สสำหรับทุกแพลตฟอร์ม ทุกรายการลิงก์ไปยัง GitHub อย่างเป็นทางการของโครงการ",search:"ค้นหาเครื่องมือ…",other:"อื่น ๆ",archived:"เก็บถาวรแล้ว",empty:"ไม่พบผลลัพธ์",footer:"แคตตาล็อกของชุมชน ลิงก์ไปยังคลังเก็บอย่างเป็นทางการเท่านั้น ไม่มีการโฮสต์ไฟล์ที่นี่",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"เว็บไซต์",lbl_gh:"GitHub",lbl_sort:"เรียงลำดับ:",sort_priority:"แนะนำ",sort_alpha:"A → Z",sort_func:"ตามหมวดหมู่",
+xray_client:"ไคลเอนต์พร็อกซีบนคอร์ Xray",singbox_client:"ไคลเอนต์พร็อกซีบนคอร์ sing-box",clash_client:"ไคลเอนต์ Clash (mihomo)",multi_client:"ไคลเอนต์อเนกประสงค์: Xray + sing-box",dpi:"หลบ DPI โดยไม่ใช้ VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"VPN ต่อต้านการเซ็นเซอร์แบบเซิร์ฟเวอร์ส่วนตัว",awg:"AmneziaWG — WireGuard แบบพรางตัว",wg:"ไคลเอนต์และเครื่องมือ WireGuard",tor_apps:"Tor / พร็อกซีนิรนาม",tor_browser:"เบราว์เซอร์ Tor",p2p_browser:"เบราว์เซอร์ P2P รับมือการตัดเน็ต",dns_firewall:"DNS ไฟร์วอลล์ WireGuard และ Tor",psiphon:"เครือข่ายหลบเลี่ยง Psiphon",lantern:"พร็อกซี P2P Lantern",outline:"ไคลเอนต์ Outline (Shadowsocks)",server:"เซิร์ฟเวอร์หลบเลี่ยงแบบตั้งเอง",core:"คอร์พร็อกซี / โปรโตคอล",singbox_core:"คอร์ sing-box + แอปทางการ",panel:"แผงจัดการเว็บ",router:"ปลั๊กอินพร็อกซีสำหรับ OpenWrt",i2p:"โหนดเครือข่ายนิรนาม I2P"},
+sw:{tagline:"Zana zote za kuepuka udhibiti wa mtandao sehemu moja",lead:"Programu, viini na zana za seva za chanzo huria kwa majukwaa yote. Kila ingizo linaunganisha GitHub rasmi ya mradi.",search:"Tafuta zana…",other:"Nyingine",archived:"imehifadhiwa",empty:"Hakuna kilichopatikana",footer:"Katalogi ya jamii. Viungo vya hazina rasmi pekee — hakuna faili zinazohifadhiwa hapa.",lbl_gp:"Google Play",lbl_as:"App Store",lbl_ms:"Microsoft Store",lbl_fp:"Flatpak",lbl_fd:"F-Droid",lbl_site:"Tovuti",lbl_gh:"GitHub",lbl_sort:"Panga:",sort_priority:"Inapendekezwa",sort_alpha:"A → Z",sort_func:"Kwa kategoria",
+xray_client:"Mteja wa proxy kwenye kiini cha Xray",singbox_client:"Mteja wa proxy kwenye kiini cha sing-box",clash_client:"Mteja wa Clash (mihomo)",multi_client:"Mteja wa jumla: Xray + sing-box",dpi:"Kuepuka DPI bila VPN",warp:"Cloudflare WARP + Psiphon",vpn_server:"VPN dhidi ya udhibiti yenye seva yako",awg:"AmneziaWG — WireGuard iliyofichwa",wg:"Mteja na zana za WireGuard",tor_apps:"Tor / proxy ya kuficha utambulisho",tor_browser:"Kivinjari cha Tor",p2p_browser:"Kivinjari cha P2P dhidi ya kukatwa kwa mtandao",dns_firewall:"DNS, firewall, WireGuard na Tor",psiphon:"Mtandao wa kuepuka wa Psiphon",lantern:"Proxy ya P2P ya Lantern",outline:"Mteja wa Outline (Shadowsocks)",server:"Seva yako ya kuepuka vizuizi",core:"Kiini cha proxy / itifaki",singbox_core:"Kiini cha sing-box + programu rasmi",panel:"Paneli ya usimamizi ya wavuti",router:"Programu-jalada ya proxy ya OpenWrt",i2p:"Node ya mtandao wa u fiche I2P"}
+};
+
+let lang="en";
+let sortMode="priority";
+const $=s=>document.querySelector(s);
+const tr=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
+const platName=p=>p.label||tr("other");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const funcIdx=f=>FUNC_ORDER.indexOf(f);
+
+function linksHTML(links){
+ if(!links)return "";
+ const parts=[];
+ for(const d of LINK_DEFS){
+  if(links[d.key]){
+   const ico=d.svg?STORE_SVGS[d.svg]:`<span class="material-symbols-outlined">${d.icon}</span>`;
+   parts.push(`<a class="btn-link-sm" href="${esc(links[d.key])}" target="_blank" rel="noopener noreferrer">${ico}${esc(tr(d.labelKey))}</a>`);
+  }
+ }
+ return parts.length?`<div class="links-row">${parts.join("")}</div>`:"";
+}
+
+function itemHTML(t){
+ const[name,repo,dk,icon,plats,tags,arch,func,prio,links]=t;
+ const desc=tr(dk);
+ const search=(name+" "+repo+" "+tags+" "+desc).toLowerCase();
+ const tagsArr=tags.split(" ");
+ const tagsHTML=tagsArr.map(x=>`<span class="badge tag me-1">${esc(x)}</span>`).join("");
+ const archHTML=arch?`<span class="badge arch ms-1">${esc(tr("archived"))}</span>`:"";
+ const platHTML=plats.split("").map(c=>{const p=PLATS.find(x=>x.c===c);return p?`<span class="material-symbols-outlined" title="${esc(platName(p))}">${p.icon}</span>`:""}).join("");
+ const ghLink=`<a class="btn-link-sm" href="https://github.com/${repo}" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined">code</span>${esc(tr("lbl_gh"))}</a>`;
+ return `<div class="list-group-item tool-item d-flex align-items-start gap-3 py-3" data-search="${esc(search)}" data-func="${func}" data-prio="${prio}" data-name="${esc(name.toLowerCase())}">
+  <span class="item-icon material-symbols-outlined mt-1 flex-shrink-0">${icon}</span>
+  <div class="flex-grow-1 min-width-0">
+   <div class="d-flex align-items-center flex-wrap gap-1 mb-1">
+    <strong class="text-truncate">${esc(name)}</strong>${archHTML}
+   </div>
+   <div class="small text-muted-custom mb-1">${esc(desc)}</div>
+   <div class="d-flex flex-wrap align-items-center gap-1">
+    ${tagsHTML}
+    <span class="plat-ico d-inline-flex gap-1 ms-auto">${platHTML}</span>
+   </div>
+   <div class="links-row">${ghLink}${linksHTML(links)}</div>
+  </div>
+ </div>`;
+}
+
+function getSortedItems(platformCode){
+ const items=TOOLS.filter(t=>t[4].includes(platformCode));
+ switch(sortMode){
+  case "alpha":
+   items.sort((a,b)=>a[0].localeCompare(b[0],lang));
+   break;
+  case "func":
+   items.sort((a,b)=>{
+    const fa=funcIdx(a[7]),fb=funcIdx(b[7]);
+    if(fa!==fb)return fa-fb;
+    return a[0].localeCompare(b[0],lang);
+   });
+   break;
+  default: // priority
+   items.sort((a,b)=>{
+    if(a[8]!==b[8])return a[8]-b[8];
+    const fa=funcIdx(a[7]),fb=funcIdx(b[7]);
+    if(fa!==fb)return fa-fb;
+    return a[0].localeCompare(b[0],lang);
+   });
+ }
+ return items;
+}
+
+function buildStructure(){
+ $("#tabs").innerHTML=PLATS.map((p,i)=>`<li class="nav-item" role="presentation">
+  <button class="nav-link${i===0?" active":""}" data-bs-toggle="pill" data-bs-target="#pane-${p.id}" type="button" role="tab" aria-selected="${i===0}">
+   <span class="material-symbols-outlined" style="font-size:18px">${p.icon}</span>
+   <span${p.label?"":' data-i18n="other"'} class="ms-1">${p.label||""}</span>
+   <span class="badge bg-secondary ms-1 count" id="count-${p.id}">0</span>
+  </button></li>`).join("");
+ $("#panes").innerHTML=PLATS.map((p,i)=>`<div class="tab-pane fade${i===0?" show active":""}" id="pane-${p.id}" role="tabpanel">
+  <div class="list-group" id="grid-${p.id}"></div>
+  <div class="empty text-center text-muted-custom py-5 d-none small" id="empty-${p.id}">
+   <span class="material-symbols-outlined d-block mb-2" style="font-size:36px">search_off</span><span data-i18n="empty"></span>
+  </div></div>`).join("");
+ $("#langMenu").innerHTML=LANGS.map(([c,n])=>`<li><button class="dropdown-item" type="button" data-lang="${c}">${n}</button></li>`).join("");
+ $("#langMenu").addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b)applyLang(b.dataset.lang);});
+ $("#q").addEventListener("input",filter);
+ $("#sortBy").addEventListener("change",e=>{sortMode=e.target.value;render();});
+}
+
+function render(){
+ for(const p of PLATS){
+  const items=getSortedItems(p.c);
+  $("#grid-"+p.id).innerHTML=items.map(itemHTML).join("");
+ }
+ filter();
+}
+
+function filter(){
+ const q=$("#q").value.trim().toLowerCase();
+ for(const p of PLATS){
+  let n=0;
+  $("#grid-"+p.id).querySelectorAll(".tool-item").forEach(el=>{
+   const show=!q||el.dataset.search.includes(q);
+   el.classList.toggle("d-none",!show);if(show)n++;
+  });
+  $("#count-"+p.id).textContent=n;
+  $("#empty-"+p.id).classList.toggle("d-none",n>0);
+ }
+}
+
+function applyLang(code){
+ if(!I18N[code])code="en";
+ lang=code;localStorage.setItem("aca-lang",code);
+ const rtl=RTL.has(code);
+ document.documentElement.lang=code;
+ document.documentElement.dir=rtl?"rtl":"ltr";
+ $("#bs-ltr").disabled=rtl;$("#bs-rtl").disabled=!rtl;
+ document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=tr(el.dataset.i18n));
+ /* Update select options */
+ document.querySelectorAll("[data-i18n-opt]").forEach(el=>{el.textContent=tr(el.dataset.i18nOpt);});
+ $("#q").placeholder=tr("search");
+ $("#langCur").textContent=(LANGS.find(l=>l[0]===code)||["","English"])[1];
+ document.querySelectorAll("#langMenu .dropdown-item").forEach(b=>b.classList.toggle("active",b.dataset.lang===code));
+ render();
+}
+
+function detectLang(){
+ const saved=localStorage.getItem("aca-lang");
+ if(saved&&I18N[saved])return saved;
+ for(const n of (navigator.languages||[navigator.language||"en"])){
+  const low=(n||"").toLowerCase();
+  if(low.startsWith("zh"))return /hk|mo/.test(low)?"zh-HK":(/tw|hant/.test(low)?"zh-TW":"zh-CN");
+  if(low.startsWith("fil"))return "tl";
+  const exact=LANGS.find(l=>l[0].toLowerCase()===low);if(exact)return exact[0];
+  const base=low.split("-")[0];
+  const part=LANGS.find(l=>l[0].split("-")[0]===base);if(part)return part[0];
+ }
+ return "en";
+}
+
+buildStructure();
+applyLang(detectLang());
+</script>
+</body>
+  </html>
