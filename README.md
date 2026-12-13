@@ -1,2 +1,1 @@
-# anticensorshiparchive.github.io
-A site that contains tools for bypassing service blocking
+<img width="96" height="96" alt="RU_road_sign_3.28" src="https://github.com/user-attachments/assets/341e8b7a-e0f1-4954-9c5e-cbdbb750a9ca" align="left" style="margin-right: 12px; vertical-align: middle;" /><h1 style="display: inline; vertical-align: middle; line-height: 96px; margin: 0;">Anti-Censorship Archive</h1>
